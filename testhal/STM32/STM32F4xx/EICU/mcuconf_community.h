@@ -87,6 +87,16 @@
 #endif
 
 /*
+ * OPAMP driver system settings.
+ */
+
+#define STM32_OPAMP_USE_OPAMP1                  TRUE
+#define STM32_OPAMP_USE_OPAMP2                  TRUE
+#define STM32_OPAMP_USE_OPAMP3                  TRUE
+#define STM32_OPAMP_USE_OPAMP4                  TRUE
+#define STM32_OPAMP_USER_TRIM_ENABLED           TRUE
+
+/*
  * USBH driver system settings.
  */
 #define STM32_OTG_FS_CHANNELS_NUMBER          8
@@ -121,18 +131,18 @@
 /*
  * EICU driver system settings.
  */
-#define STM32_EICU_USE_TIM1                 FALSE
+#define STM32_EICU_USE_TIM1                 TRUE
 #define STM32_EICU_USE_TIM2                 FALSE
 #define STM32_EICU_USE_TIM3                 TRUE
-#define STM32_EICU_USE_TIM4                 FALSE
-#define STM32_EICU_USE_TIM5                 FALSE
-#define STM32_EICU_USE_TIM8                 FALSE
-#define STM32_EICU_USE_TIM9                 FALSE
-#define STM32_EICU_USE_TIM10                FALSE
-#define STM32_EICU_USE_TIM11                FALSE
-#define STM32_EICU_USE_TIM12                FALSE
-#define STM32_EICU_USE_TIM13                FALSE
-#define STM32_EICU_USE_TIM14                FALSE
+#define STM32_EICU_USE_TIM4                 TRUE
+#define STM32_EICU_USE_TIM5                 TRUE
+#define STM32_EICU_USE_TIM8                 TRUE
+#define STM32_EICU_USE_TIM9                 TRUE
+#define STM32_EICU_USE_TIM10                TRUE
+#define STM32_EICU_USE_TIM11                TRUE
+#define STM32_EICU_USE_TIM12                TRUE
+#define STM32_EICU_USE_TIM13                TRUE
+#define STM32_EICU_USE_TIM14                TRUE
 #define STM32_EICU_TIM1_IRQ_PRIORITY        7
 #define STM32_EICU_TIM2_IRQ_PRIORITY        7
 #define STM32_EICU_TIM3_IRQ_PRIORITY        7

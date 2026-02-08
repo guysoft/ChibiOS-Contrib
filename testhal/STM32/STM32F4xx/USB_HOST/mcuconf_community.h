@@ -87,21 +87,30 @@
 #endif
 
 /*
+ * OPAMP driver system settings.
+ */
+
+#define STM32_OPAMP_USE_OPAMP1                  TRUE
+#define STM32_OPAMP_USE_OPAMP2                  TRUE
+#define STM32_OPAMP_USE_OPAMP3                  TRUE
+#define STM32_OPAMP_USE_OPAMP4                  TRUE
+#define STM32_OPAMP_USER_TRIM_ENABLED           TRUE
+
+/*
  * USBH driver system settings.
  */
-#define STM32_OTG_FS_CHANNELS_NUMBER        8
-#define STM32_OTG_HS_CHANNELS_NUMBER        12
+#define STM32_OTG_FS_CHANNELS_NUMBER          8
+#define STM32_OTG_HS_CHANNELS_NUMBER          12
 
-#define STM32_USBH_USE_OTG1               TRUE
-#define STM32_OTG_FS_RXFIFO_SIZE            1024
-#define STM32_OTG_FS_PTXFIFO_SIZE           128
-#define STM32_OTG_FS_NPTXFIFO_SIZE          128
+#define STM32_USBH_USE_OTG1                 1
+#define STM32_OTG_FS_RXFIFO_SIZE              1024
+#define STM32_OTG_FS_PTXFIFO_SIZE             128
+#define STM32_OTG_FS_NPTXFIFO_SIZE            128
 
-#define STM32_USBH_USE_OTG2               FALSE
-#define STM32_OTG2_USE_ULPI          TRUE
-#define STM32_OTG_HS_RXFIFO_SIZE            2048
-#define STM32_OTG_HS_PTXFIFO_SIZE           1024
-#define STM32_OTG_HS_NPTXFIFO_SIZE          1024
+#define STM32_USBH_USE_OTG2                 0
+#define STM32_OTG_HS_RXFIFO_SIZE              2048
+#define STM32_OTG_HS_PTXFIFO_SIZE             1024
+#define STM32_OTG_HS_NPTXFIFO_SIZE            1024
 
 #define STM32_USBH_MIN_QSPACE               4
 #define STM32_USBH_CHANNELS_NP              4

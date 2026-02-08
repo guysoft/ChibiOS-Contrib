@@ -44,18 +44,18 @@
  */
 #define STM32_USE_FSMC_SDRAM                FALSE
 #define STM32_SDRAM_USE_FSMC_SDRAM1         FALSE
-#define STM32_SDRAM_USE_FSMC_SDRAM2         FALSE
+#define STM32_SDRAM_USE_FSMC_SDRAM2         TRUE
 
 /*
  * TIMCAP driver system settings.
  */
-#define STM32_TIMCAP_USE_TIM1                  FALSE
+#define STM32_TIMCAP_USE_TIM1                  TRUE
 #define STM32_TIMCAP_USE_TIM2                  FALSE
-#define STM32_TIMCAP_USE_TIM3                  FALSE
-#define STM32_TIMCAP_USE_TIM4                  FALSE
-#define STM32_TIMCAP_USE_TIM5                  FALSE
-#define STM32_TIMCAP_USE_TIM8                  FALSE
-#define STM32_TIMCAP_USE_TIM9                  FALSE
+#define STM32_TIMCAP_USE_TIM3                  TRUE
+#define STM32_TIMCAP_USE_TIM4                  TRUE
+#define STM32_TIMCAP_USE_TIM5                  TRUE
+#define STM32_TIMCAP_USE_TIM8                  TRUE
+#define STM32_TIMCAP_USE_TIM9                  TRUE
 #define STM32_TIMCAP_TIM1_IRQ_PRIORITY         3
 #define STM32_TIMCAP_TIM2_IRQ_PRIORITY         3
 #define STM32_TIMCAP_TIM3_IRQ_PRIORITY         3
@@ -67,13 +67,13 @@
 /*
  * COMP driver system settings.
  */
-#define STM32_COMP_USE_COMP1                  FALSE
+#define STM32_COMP_USE_COMP1                  TRUE
 #define STM32_COMP_USE_COMP2                  TRUE
-#define STM32_COMP_USE_COMP3                  FALSE
-#define STM32_COMP_USE_COMP4                  FALSE
-#define STM32_COMP_USE_COMP5                  FALSE
-#define STM32_COMP_USE_COMP6                  FALSE
-#define STM32_COMP_USE_COMP7                  FALSE
+#define STM32_COMP_USE_COMP3                  TRUE
+#define STM32_COMP_USE_COMP4                  TRUE
+#define STM32_COMP_USE_COMP5                  TRUE
+#define STM32_COMP_USE_COMP6                  TRUE
+#define STM32_COMP_USE_COMP7                  TRUE
 
 #define STM32_COMP_USE_INTERRUPTS             TRUE
 #define STM32_COMP_1_2_3_IRQ_PRIORITY         5
@@ -85,6 +85,16 @@
 #define STM32_DISABLE_EXTI30_32_HANDLER
 #define STM32_DISABLE_EXTI33_HANDLER
 #endif
+
+/*
+ * OPAMP driver system settings.
+ */
+
+#define STM32_OPAMP_USE_OPAMP1                  TRUE
+#define STM32_OPAMP_USE_OPAMP2                  TRUE
+#define STM32_OPAMP_USE_OPAMP3                  TRUE
+#define STM32_OPAMP_USE_OPAMP4                  TRUE
+#define STM32_OPAMP_USER_TRIM_ENABLED           TRUE
 
 /*
  * USBH driver system settings.
@@ -108,7 +118,7 @@
 /*
  * CRC driver system settings.
  */
-#define STM32_CRC_USE_CRC1                  FALSE
+#define STM32_CRC_USE_CRC1                  TRUE
 #define STM32_CRC_CRC1_DMA_IRQ_PRIORITY     1
 #define STM32_CRC_CRC1_DMA_PRIORITY         2
 #define STM32_CRC_CRC1_DMA_STREAM           STM32_DMA1_STREAM2
@@ -121,18 +131,18 @@
 /*
  * EICU driver system settings.
  */
-#define STM32_EICU_USE_TIM1                 FALSE
+#define STM32_EICU_USE_TIM1                 TRUE
 #define STM32_EICU_USE_TIM2                 FALSE
-#define STM32_EICU_USE_TIM3                 FALSE
-#define STM32_EICU_USE_TIM4                 FALSE
-#define STM32_EICU_USE_TIM5                 FALSE
-#define STM32_EICU_USE_TIM8                 FALSE
-#define STM32_EICU_USE_TIM9                 FALSE
-#define STM32_EICU_USE_TIM10                FALSE
-#define STM32_EICU_USE_TIM11                FALSE
-#define STM32_EICU_USE_TIM12                FALSE
-#define STM32_EICU_USE_TIM13                FALSE
-#define STM32_EICU_USE_TIM14                FALSE
+#define STM32_EICU_USE_TIM3                 TRUE
+#define STM32_EICU_USE_TIM4                 TRUE
+#define STM32_EICU_USE_TIM5                 TRUE
+#define STM32_EICU_USE_TIM8                 TRUE
+#define STM32_EICU_USE_TIM9                 TRUE
+#define STM32_EICU_USE_TIM10                TRUE
+#define STM32_EICU_USE_TIM11                TRUE
+#define STM32_EICU_USE_TIM12                TRUE
+#define STM32_EICU_USE_TIM13                TRUE
+#define STM32_EICU_USE_TIM14                TRUE
 #define STM32_EICU_TIM1_IRQ_PRIORITY        7
 #define STM32_EICU_TIM2_IRQ_PRIORITY        7
 #define STM32_EICU_TIM3_IRQ_PRIORITY        7
@@ -149,9 +159,9 @@
 /*
  * QEI driver system settings.
  */
-#define STM32_QEI_USE_TIM1                FALSE
+#define STM32_QEI_USE_TIM1                TRUE
 #define STM32_QEI_USE_TIM2                FALSE
-#define STM32_QEI_USE_TIM3                FALSE
+#define STM32_QEI_USE_TIM3                TRUE
 #define STM32_QEI_TIM1_IRQ_PRIORITY         3
 #define STM32_QEI_TIM2_IRQ_PRIORITY         3
 #define STM32_QEI_TIM3_IRQ_PRIORITY         3

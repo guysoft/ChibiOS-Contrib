@@ -34,20 +34,6 @@
 /* Driver exported variables.                                                */
 /*===========================================================================*/
 
-/** @brief UART serial driver identifier.*/
-#if ES32_SERIAL_USE_UART1 || defined(__DOXYGEN__)
-SerialDriver SD1;
-#endif
-#if ES32_SERIAL_USE_UART2 || defined(__DOXYGEN__)
-SerialDriver SD2;
-#endif
-#if ES32_SERIAL_USE_UART3 || defined(__DOXYGEN__)
-SerialDriver SD3;
-#endif
-#if ES32_SERIAL_USE_UART4 || defined(__DOXYGEN__)
-SerialDriver SD4;
-#endif
-
 /*===========================================================================*/
 /* Driver local variables and types.                                         */
 /*===========================================================================*/
@@ -61,129 +47,26 @@ static const SerialConfig default_config = {SERIAL_DEFAULT_BITRATE};
 /* Driver local functions.                                                   */
 /*===========================================================================*/
 
-static void serialInterrupt(SerialDriver *pSd)
+static void load(SerialDriver *sdp)
 {
-    uint32_t isr_ifm = (pSd->usart)->IFM;
-
-    (pSd->usart)->ICR = isr_ifm;
-
-    while(((pSd->usart)->STAT) & (UART_STAT_RFNEMPTY_MSK))
-    {
-        sdIncomingDataI(sdp, (pSd->usart)->RXDATA);
-    }
-    
-    if(isr_ifm & UART_IFM_TXE_MSK)
-    {
-        msg_t b;
-        osalSysLockFromISR();
-        b = oqGetI(&sdp->oqueue);
-        if (b < MSG_OK) {
-          chnAddFlagsI(sdp, CHN_OUTPUT_EMPTY);
-          (pSd->usart)->IDR &= ~(UART_IER_TXE);
-        }
-        else
-          (pSd->usart)->IXDATA = b;
-        osalSysUnlockFromISR();
-    }
+    (void)sdp;
 }
 
-md_uart_init_typedef uart_initStruct =    /**< UART init structure */
+static void serialInterrupt(SerialDriver *pSd)
 {
-    MD_UART_BAUDRATE_115200,
-    MD_UART_LCON_LSB_FIRST,
-    MD_UART_LCON_PS_NONE,
-    MD_UART_LCON_STOP_1,
-    MD_UART_LCON_DLS_8,
-};
+    (void)pSd;
+}
 
 static void usartInit(SerialDriver *sdp, const SerialConfig *config)
 {
-    uart_initStruct.BaudRate = config->speed;
-    md_uart_init(sdp->usart, &uart_initStruct);
-    (sdp->usart)->IER = UART_IER_RFNEMPTY;
+    (void)sdp;
+    (void)config;
 }
-
-
-#if ES32_SERIAL_USE_UART1 || defined(__DOXYGEN__)
-static void notify1(io_queue_t *qp) {
-
-  (void)qp;
-  UART1->IER = UART_IER_TXE;
-}
-#endif
-
-#if ES32_SERIAL_USE_UART2 || defined(__DOXYGEN__)
-static void notify2(io_queue_t *qp) {
-
-  (void)qp;
-  UART2->IER = UART_IER_TXE;
-}
-#endif
-
-#if ES32_SERIAL_USE_UART3 || defined(__DOXYGEN__)
-static void notify3(io_queue_t *qp) {
-
-  (void)qp;
-  UART3->IER = UART_IER_TXE;
-}
-#endif
-
-#if ES32_SERIAL_USE_UART4 || defined(__DOXYGEN__)
-static void notify4(io_queue_t *qp) {
-
-  (void)qp;
-  UART4->IER = UART_IER_TXE;
-}
-#endif
-
 
 /*===========================================================================*/
 /* Driver interrupt handlers.                                                */
 /*===========================================================================*/
-#if ES32_SERIAL_USE_UART1 || defined(__DOXYGEN__)
-//UART1_HANDLER
-OSAL_IRQ_HANDLER(VectorAC) {
 
-  OSAL_IRQ_PROLOGUE();
-
-  serialInterrupt(&SD1);
-
-  OSAL_IRQ_EPILOGUE();
-}
-#endif
-#if ES32_SERIAL_USE_UART2 || defined(__DOXYGEN__)
-//UART2_HANDLER
-OSAL_IRQ_HANDLER(VectorB0) {
-
-  OSAL_IRQ_PROLOGUE();
-
-  serialInterrupt(&SD2);
-
-  OSAL_IRQ_EPILOGUE();
-}
-#endif
-#if ES32_SERIAL_USE_UART3 || defined(__DOXYGEN__)
-//UART3_HANDLER
-OSAL_IRQ_HANDLER(VectorB4) {
-
-  OSAL_IRQ_PROLOGUE();
-
-  serialInterrupt(&SD3);
-
-  OSAL_IRQ_EPILOGUE();
-}
-#endif
-#if ES32_SERIAL_USE_UART4 || defined(__DOXYGEN__)
-//UART4_HANDLER
-OSAL_IRQ_HANDLER(VectorB8) {
-
-  OSAL_IRQ_PROLOGUE();
-
-  serialInterrupt(&SD4);
-
-  OSAL_IRQ_EPILOGUE();
-}
-#endif
 /*===========================================================================*/
 /* Driver exported functions.                                                */
 /*===========================================================================*/
@@ -195,34 +78,6 @@ OSAL_IRQ_HANDLER(VectorB8) {
  */
 void sd_lld_init(void)
 {
-#if ES32_SERIAL_USE_UART1
-    md_rcu_enable_uart1(RCU);
-    sdObjectInit(&SD1, NULL, notify1);
-    SD1.usart = UART1;
-    nvicEnableVector(UART1_IRQn, ES32_SERIAL_UART1_PRIORITY);
-#endif
-
-#if ES32_SERIAL_USE_UART2
-    md_rcu_enable_uart2(RCU);
-    sdObjectInit(&SD2, NULL, notify2);
-    SD2.usart = UART2;
-    nvicEnableVector(UART2_IRQn, ES32_SERIAL_UART2_PRIORITY);
-#endif
-
-#if ES32_SERIAL_USE_UART3
-    md_rcu_enable_uart3(RCU);
-    sdObjectInit(&SD3, NULL, notify3);
-    SD3.usart = UART3;
-    nvicEnableVector(UART3_IRQn, ES32_SERIAL_UART3_PRIORITY);
-#endif
-
-#if ES32_SERIAL_USE_UART4
-    md_rcu_enable_uart4(RCU);
-    sdObjectInit(&SD4, NULL, notify4);
-    SD4.usart = UART4;
-    nvicEnableVector(UART4_IRQn, ES32_SERIAL_UART4_PRIORITY);
-#endif
-
 
 }
 
@@ -244,7 +99,7 @@ void sd_lld_start(SerialDriver *sdp, const SerialConfig *config)
 
 /**
  * @brief   Low level serial driver stop.
- * @details De-initializes the UART, stops the associated clock, resets the
+ * @details De-initializes the USART, stops the associated clock, resets the
  *          interrupt vector.
  *
  * @param[in] sdp       pointer to a @p SerialDriver object

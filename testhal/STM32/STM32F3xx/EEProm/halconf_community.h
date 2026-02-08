@@ -32,20 +32,6 @@
 #endif
 
 /**
- * @brief   Enables the SDRAM subsystem.
- */
-#if !defined(HAL_USE_SDRAM) || defined(__DOXYGEN__)
-#define HAL_USE_SDRAM               FALSE
-#endif
-
-/**
- * @brief   Enables the SRAM subsystem.
- */
-#if !defined(HAL_USE_SRAM) || defined(__DOXYGEN__)
-#define HAL_USE_SRAM                FALSE
-#endif
-
-/**
  * @brief   Enables the NAND subsystem.
  */
 #if !defined(HAL_USE_NAND) || defined(__DOXYGEN__)
@@ -84,7 +70,7 @@
  * @brief   Enables the EEPROM subsystem.
  */
 #if !defined(HAL_USE_EEPROM) || defined(__DOXYGEN__)
-#define HAL_USE_EEPROM              TRUE
+#define HAL_USE_EEPROM              FALSE
 #endif
 
 /**
@@ -95,10 +81,17 @@
 #endif
 
 /**
- * @brief   Enables the TIMCAP subsystem.
+ * @brief   Enables the COMP subsystem.
  */
 #if !defined(HAL_USE_COMP) || defined(__DOXYGEN__)
 #define HAL_USE_COMP                FALSE
+#endif
+
+/**
+ * @brief   Enables the OPAMP subsystem.
+ */
+#if !defined(HAL_USE_OPAMP) || defined(__DOXYGEN__)
+#define HAL_USE_OPAMP               FALSE
 #endif
 
 /**
@@ -180,7 +173,7 @@
  * @brief   Enables 25xx series SPI eeprom device driver.
  * @note    Disabling this option saves both code and data space.
  */
-#define EEPROM_USE_EE25XX TRUE
+#define EEPROM_USE_EE25XX FALSE
 
 #endif /* HALCONF_COMMUNITY_H */
 

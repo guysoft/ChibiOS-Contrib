@@ -53,8 +53,9 @@
 #define STM32_TIMCAP_USE_TIM2                  FALSE
 #define STM32_TIMCAP_USE_TIM3                  TRUE
 #define STM32_TIMCAP_USE_TIM4                  TRUE
-#define STM32_TIMCAP_USE_TIM8                  FALSE
-#define STM32_TIMCAP_USE_TIM9                  FALSE
+#define STM32_TIMCAP_USE_TIM5                  TRUE
+#define STM32_TIMCAP_USE_TIM8                  TRUE
+#define STM32_TIMCAP_USE_TIM9                  TRUE
 #define STM32_TIMCAP_TIM1_IRQ_PRIORITY         3
 #define STM32_TIMCAP_TIM2_IRQ_PRIORITY         3
 #define STM32_TIMCAP_TIM3_IRQ_PRIORITY         3
@@ -84,6 +85,16 @@
 #define STM32_DISABLE_EXTI30_32_HANDLER
 #define STM32_DISABLE_EXTI33_HANDLER
 #endif
+
+/*
+ * OPAMP driver system settings.
+ */
+
+#define STM32_OPAMP_USE_OPAMP1                  TRUE
+#define STM32_OPAMP_USE_OPAMP2                  TRUE
+#define STM32_OPAMP_USE_OPAMP3                  TRUE
+#define STM32_OPAMP_USE_OPAMP4                  TRUE
+#define STM32_OPAMP_USER_TRIM_ENABLED           TRUE
 
 /*
  * USBH driver system settings.

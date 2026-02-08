@@ -277,7 +277,6 @@ ErrorStatus md_adc_optionbyte_calibration(ADC_TypeDef *ADCx, md_adc_initial *ADC
     md_adc_enable_adcpower(ADCx);
     md_adc_set_gain_factor(ADCx, adc_gain);
     md_adc_set_offset_factor(ADCx, adc_offset);
-    (void)ADC_InitStruct;
     return SUCCESS;
 }
 
